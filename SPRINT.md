@@ -113,7 +113,7 @@ Sumber: slide "Rencana Eksekusi Sprint 3 - Sprint 5" (Next Steps & Roadmap menuj
 - Logika rekomendasi ditulis Kotlin murni dan punya unit test
 
 ### PB12: Gamifikasi "Jejak Sejarah" (Must, F08)
-- Check-in wajib di dalam radius 25 m POI
+- Check-in wajib di dalam radius masuk POI (15 m, CL-07)
 - Kuis sejarah per POI, poin, dan badge
 - Progres, poin, dan badge tersimpan di perangkat
 - Selesai jika memenuhi acceptance F08: check-in hanya berhasil di dalam radius, progres misi (x/N POI) naik setelah check-in, jawaban benar menambah poin, semua misi selesai membuka badge, dan progres tetap ada setelah aplikasi ditutup

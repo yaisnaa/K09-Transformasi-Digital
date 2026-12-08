@@ -118,7 +118,7 @@ internal val DarkColors = darkColorScheme(
  */
 @Immutable
 data class HgExtraColors(
-    /** Emas Deco: ornamen, bingkai marker, radius 25 m. Bukan untuk teks di latar terang. */
+    /** Emas Deco: ornamen, bingkai marker, lingkaran radius masuk. Bukan untuk teks di latar terang. */
     val ornament: Color,
     /** Latar lingkaran tombol play (warna "cerita"). */
     val playButton: Color,

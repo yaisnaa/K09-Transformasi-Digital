@@ -6,7 +6,7 @@ package id.ac.itb.k09.historygo.trigger
  */
 object TriggerConfig {
     /** Jarak maksimal ke POI agar dianggap "masuk" (meter). */
-    const val ENTRY_RADIUS_M = 25.0
+    const val ENTRY_RADIUS_M = 15.0
 
     /** POI bisa terpicu lagi setelah pengguna menjauh lebih dari ini (meter). */
     const val REARM_DISTANCE_M = 40.0

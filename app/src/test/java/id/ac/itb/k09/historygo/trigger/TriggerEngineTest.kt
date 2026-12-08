@@ -100,24 +100,24 @@ class TriggerEngineTest {
     /** Skenario 6: radius tumpang tindih, hanya POI terdekat yang dipicu, yang lain tidak menyusul. */
     @Test
     fun radiusTumpangTindih_hanyaPoiTerdekat() {
-        // A dan B berjarak 30 m, jadi radius 25 m keduanya tumpang tindih.
-        val engine = TriggerEngine(listOf(poi("A", 0.0), poi("B", 30.0)))
+        // A dan B berjarak 20 m, jadi radius 15 m keduanya tumpang tindih.
+        val engine = TriggerEngine(listOf(poi("A", 0.0), poi("B", 20.0)))
 
-        // Pengguna di 10 m: jarak ke A = 10 m, ke B = 20 m. Keduanya di dalam radius.
-        assertNull(engine.onReading(at(10.0), now))
-        assertEquals("A", engine.onReading(at(10.0), now)?.id)
+        // Pengguna di 8 m: jarak ke A = 8 m, ke B = 12 m. Keduanya di dalam radius.
+        assertNull(engine.onReading(at(8.0), now))
+        assertEquals("A", engine.onReading(at(8.0), now)?.id)
 
         // Tetap di sana: B tidak boleh ikut terpicu.
-        repeat(5) { assertNull(engine.onReading(at(10.0), now)) }
+        repeat(5) { assertNull(engine.onReading(at(8.0), now)) }
     }
 
     /** DECISIONS.md Bab 4.2: saat navigasi aktif, POI tujuan diprioritaskan pada radius tumpang tindih. */
     @Test
     fun radiusTumpangTindih_tujuanNavigasiDiprioritaskan() {
-        val engine = TriggerEngine(listOf(poi("A", 0.0), poi("B", 30.0)))
+        val engine = TriggerEngine(listOf(poi("A", 0.0), poi("B", 20.0)))
 
-        // Di 10 m: A lebih dekat (10 m) daripada B (20 m), tetapi B adalah tujuan navigasi.
-        assertNull(engine.onReading(at(10.0), now, priorityPoiId = "B"))
-        assertEquals("B", engine.onReading(at(10.0), now, priorityPoiId = "B")?.id)
+        // Di 8 m: A lebih dekat (8 m) daripada B (12 m), tetapi B adalah tujuan navigasi.
+        assertNull(engine.onReading(at(8.0), now, priorityPoiId = "B"))
+        assertEquals("B", engine.onReading(at(8.0), now, priorityPoiId = "B")?.id)
     }
 }

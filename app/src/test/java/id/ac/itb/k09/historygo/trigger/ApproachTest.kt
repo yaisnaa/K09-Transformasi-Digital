@@ -35,8 +35,8 @@ class ApproachTest {
 
     @Test
     fun didalamRadiusMasuk_bukanMendekati() {
-        // 20 m sudah masuk radius 25 m: itu state "terpicu", bukan "mendekati".
-        assertNull(findApproaching(listOf(poi("A", 0.0)), at(20.0), now))
+        // 10 m sudah masuk radius 15 m: itu state "terpicu", bukan "mendekati".
+        assertNull(findApproaching(listOf(poi("A", 0.0)), at(10.0), now))
     }
 
     @Test

@@ -8,14 +8,14 @@ Letakkan seluruhnya di satu file konstanta.
 
 | Parameter | Nilai | Alasan |
 |---|---|---|
-| Radius masuk | 25 m | Default F02; akurasi GPS luar ruang di koridor umumnya 5-20 m |
+| Radius masuk | 15 m | Awalnya 25 m (default F02); diubah ke 15 m pada 2026-12-01 karena beberapa POI berdekatan dan titik POI sudah dipindah ke trotoar (CL-07). Akurasi GPS luar ruang di koridor umumnya 5-20 m, jadi dikalibrasi saat uji lapangan |
 | Radius re-arm | >40 m | Acceptance F02; lebih besar dari radius masuk sehingga tidak bolak-balik terpicu |
 | Konfirmasi masuk | 2 pembacaan valid berturut-turut di dalam radius | Mengurangi pemicu palsu akibat GPS meleset |
 | Interval GPS saat trigger aktif | 3 detik | Waktu terburuk konfirmasi sekitar 6 detik, menyisakan ruang untuk syarat ≤10 detik |
 | Akurasi maksimum | 30 m | Pembacaan lebih buruk dianggap tidak valid (usulan awal, sesuaikan saat uji lapangan) |
 | Umur data maksimum | 15 detik | Pembacaan lebih lama dianggap tidak valid (usulan awal) |
 | Ambang menyimpang navigasi (F06) | >30 m | Acceptance F06 no. 4. Rute dihitung ulang setelah 2 bacaan berturut-turut di luar rute, dan hanya kalau pengguna sudah berpindah >30 m dari titik hitung ulang terakhir (mencegah permintaan berulang saat pengguna jauh dari jalan). Ditambahkan 2026-11-21, PB09 |
-| Jarak "mendekati" POI (PB10) | ≤100 m (dan di luar radius masuk 25 m) | State prototype PRD "mendekati POI": peta menampilkan pita "Mendekati …" sebelum POI terpicu. Hanya tampilan, tidak memicu kartu atau notifikasi. Disetujui tim 2026-11-22; kalibrasi saat uji lapangan |
+| Jarak "mendekati" POI (PB10) | ≤100 m (dan di luar radius masuk 15 m) | State prototype PRD "mendekati POI": peta menampilkan pita "Mendekati …" sebelum POI terpicu. Hanya tampilan, tidak memicu kartu atau notifikasi. Disetujui tim 2026-11-22; kalibrasi saat uji lapangan |
 | Gaya peta (PB10) | JSON lokal lewat `MapStyleOptions` (`res/raw/map_style*.json`) | Tanpa Map ID dan tanpa biaya tambahan. Kalau gaya tidak diterapkan, pindah ke cloud-based styling dengan Map ID. Ditambahkan 2026-11-21, disetujui tim 2026-11-22 |
 
 ## Logika pemicu
@@ -25,7 +25,7 @@ untuk setiap pembacaan lokasi:
   jika tidak valid atau kedaluwarsa: abaikan, tunggu pembaruan
   hitung jarak ke semua POI
   POI yang sudah terpicu dan kini berjarak >40 m: aktifkan kembali
-  ambil POI terdekat dalam radius 25 m yang belum terpicu
+  ambil POI terdekat dalam radius masuk (15 m) yang belum terpicu
   jika sudah terkonfirmasi 2 pembacaan berturut-turut:
     tandai terpicu dan catat riwayat
     aplikasi aktif: tampilkan kartu POI
@@ -39,7 +39,7 @@ Hanya POI terdekat yang dipicu; saat navigasi aktif, POI tujuan diprioritaskan (
 
 | Topik | Konflik | Usulan |
 |---|---|---|
-| Radius | F02: 25 m. Bab 4.1, 4.2, deck: 50 m | 25 m, final setelah uji lapangan |
+| Radius | F02: 25 m. Bab 4.1, 4.2, deck: 50 m | 15 m (CL-07), final setelah uji lapangan |
 | Trigger ulang | F02: aktif lagi setelah keluar >40 m. Bab 4.2: 1× per sesi | Ikuti F02 karena F01-F08 adalah baseline penilaian |
 | Waktu pemicu | F02: ≤10 detik. Bab 4.2: minimal 10 detik di radius | Ganti dwell 10 detik dengan konfirmasi 2 pembacaan |
 | Autoplay | F04: autoplay opsional. Bab 4.2: konten dibuka atas pilihan pengguna | Autoplay default mati, pengguna yang mengaktifkan |

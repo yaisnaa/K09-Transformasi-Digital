@@ -61,10 +61,10 @@ private const val ZOOM_JALAN = 17f
 
 /**
  * Peta Explore (UI01) dengan gaya "Jurnal Penjelajah Deco" (DESIGN.md, Peta):
- * marker belah ketupat, titik posisi teal, radius 25 m putus-putus, garis rute teal.
+ * marker belah ketupat, titik posisi teal, radius masuk putus-putus, garis rute teal.
  *
  * @param activePoiId POI yang sedang terpicu atau menjadi tujuan navigasi: marker emas besar + label nama.
- * @param radiusPoiId POI yang radius masuknya (25 m) digambar: saat mendekati atau terpicu.
+ * @param radiusPoiId POI yang radius masuknya (TriggerConfig.ENTRY_RADIUS_M) digambar: saat mendekati atau terpicu.
  * @param recenterRequest naikkan angkanya untuk memindahkan kamera kembali ke posisi pengguna.
  * @param contentPadding ruang yang tertutup bar atas dan sheet bawah, supaya logo Google tetap terlihat.
  */
@@ -155,7 +155,7 @@ fun ExploreMap(
             Polyline(points = latLngs, color = colors.secondary, width = with(density) { 6.dp.toPx() })
         }
 
-        // Radius masuk 25 m di sekitar POI yang sedang didekati / terpicu.
+        // Radius masuk (TriggerConfig.ENTRY_RADIUS_M) di sekitar POI yang sedang didekati / terpicu.
         poisOnMap.firstOrNull { it.id == radiusPoiId }?.let { poi ->
             Circle(
                 center = LatLng(poi.lat!!, poi.lng!!),
